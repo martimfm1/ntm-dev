@@ -1,9 +1,10 @@
+/* eslint-disable @next/next/no-img-element */
+
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useOutsideClick } from "@/hooks/use-outside-click";
-import { InView } from "@/components/ui/in-view";
 
 export function CardWeb() {
   const [active, setActive] = useState<(typeof cards)[number] | boolean | null>(
@@ -130,7 +131,7 @@ export function CardWeb() {
       </AnimatePresence>
 
       <ul className="max-w-2xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 items-start gap-4">
-        {cards.map((card, index) => (
+        {cards.map((card) => (
           <motion.div
             layoutId={`card-${card.title}-${id}`}
             key={card.title}
@@ -238,7 +239,7 @@ const cards = [
           backend. Perfect for projects that require advanced features like
           authentication, dashboards, API integrations, and real-time databases.
           With a responsive design, smooth animations, and a structure optimized
-          for growth, it's ideal for startups, SaaS platforms, business portals,
+          for growth, it &apos s ideal for startups, SaaS platforms, business portals,
           or any brand ready to scale with confidence.
         </p>
       );
